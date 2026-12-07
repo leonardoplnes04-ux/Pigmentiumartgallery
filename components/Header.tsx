@@ -7,6 +7,8 @@ import { site } from "@/data/site";
 import type { UiStrings } from "@/data/translations";
 import { counterpart, type Language } from "@/lib/routes";
 import { useLanguage } from "@/hooks/useLanguage";
+import { seoCopy } from "@/data/seoCopy";
+import { SEO_PREVIEW } from "@/lib/seoPreview";
 import { useLocationSearch } from "@/hooks/useLocationSearch";
 import { useTheme } from "@/hooks/useTheme";
 import type { Theme } from "@/hooks/useTheme";
@@ -24,7 +26,7 @@ const GLOW_SCALE_DARK = 0.75;
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { language, t, href } = useLanguage();
+  const { language, t, href, pick } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   // Language switch = link to the same page in the other language, keeping the
   // query string (contact deep links, ?disponibles=1) once the page is mounted.
@@ -42,6 +44,7 @@ export default function Header() {
     { href: href("/obra"), label: t.nav.obra },
     { href: href("/sobre-mi"), label: t.nav.sobreMi },
     { href: href("/exposiciones"), label: t.nav.exposiciones },
+    ...(SEO_PREVIEW ? [{ href: href("/como-adquirir-obra"), label: pick(seoCopy.navAcquire) }] : []),
   ];
 
   return (

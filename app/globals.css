@@ -33,3 +33,8 @@ img {
   -webkit-user-select: none;
   user-select: none;
 }
+
+/* /como-adquirir-obra: the invitation card rises once on load (components/AcquirePage.tsx). */
+@keyframes acquireRise {
+  from { opacity: 0; transform: translateY(14px); }
+}

@@ -19,4 +19,10 @@ export const seoCopy = {
   footerPress: { es: "Prensa y bibliografía", en: "Press and bibliography" },
   footerCubanArt: { es: "Generación de los 80", en: "1980s generation" },
   footerAcquire: { es: "Cómo adquirir obra", en: "How to acquire artwork" },
+  // Entry links to /como-adquirir-obra (2026-12-07): menu, artwork page,
+  // catalogue intro and contact page.
+  navAcquire: { es: "Adquirir obra", en: "Acquire" },
+  inquireHowTo: { es: "¿Cómo adquirir esta obra?", en: "How to acquire this work" },
+  catalogAcquire: { es: "Cómo adquirir una obra", en: "How to acquire a work" },
+  contactAcquire: { es: "Conozca el proceso de adquisición", en: "See the acquisition process" },
 } satisfies Record<string, LocalizedText | Record<string, LocalizedText>>;

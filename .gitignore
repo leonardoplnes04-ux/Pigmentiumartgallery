@@ -20,3 +20,8 @@ obras-sin-titulo
 
 # Datos crudos de auditorías SEO (incluyen Search Console; repo público)
 docs/seo/*-audit/raw/
+
+# Local design prototypes and Impeccable caches (2026-12-07)
+prototipos/
+.impeccable/hook.cache.json
+.impeccable/questions/

@@ -234,7 +234,12 @@ function ObraGrid() {
       </h1>
       {/* Intro (SEO preview flag only): two sentences before the grid. */}
       {SEO_PREVIEW && !onlyAvailable && (
-        <p className="mt-4 max-w-3xl leading-relaxed text-muted">{pick(seoCopy.catalogIntro)}</p>
+        <p className="mt-4 max-w-3xl leading-relaxed text-muted">
+          {pick(seoCopy.catalogIntro)}{" "}
+          <Link href={href("/como-adquirir-obra")} data-cta="catalog-acquire" className="text-ink underline underline-offset-4 hover:text-muted">
+            {pick(seoCopy.catalogAcquire)}
+          </Link>
+        </p>
       )}
 
       {/* /obra: CSS-columns masonry (packs under the shortest column).

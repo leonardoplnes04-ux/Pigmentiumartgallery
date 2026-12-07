@@ -158,5 +158,11 @@ export interface Artist {
     cubanArtResources?: string;
     askart?: string;
     mocaa?: string;
+    // Authority records: they tell search engines and AI which entity the
+    // site is about (Knowledge Graph).
+    wikidata?: string;
+    viaf?: string;
+    isni?: string;
+    artnet?: string;
   };
 }

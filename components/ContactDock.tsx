@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { artist } from "@/data/artist";
 import { useLanguage } from "@/hooks/useLanguage";
-import { isContactPath } from "@/lib/routes";
+import { isAcquirePath, isContactPath } from "@/lib/routes";
 
 // Mobile-only contact bar fixed to the bottom edge, on every page except the
 // contact page itself. Tapping it opens a sheet with two ways to write:
@@ -51,7 +51,7 @@ export default function ContactDock() {
     setOpen(false);
   }, [pathname]);
 
-  if (isContactPath(pathname)) return null;
+  if (isContactPath(pathname) || isAcquirePath(pathname)) return null;
 
   const optionBase = "flex w-full items-center gap-4 border border-ink px-4 py-4";
 

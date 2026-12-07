@@ -11,6 +11,8 @@ import { site } from "@/data/site";
 import { useLanguage } from "@/hooks/useLanguage";
 import Link from "next/link";
 import { privacyCopy } from "@/data/privacy";
+import { seoCopy } from "@/data/seoCopy";
+import { SEO_PREVIEW } from "@/lib/seoPreview";
 import {
   CONTACT_INTERESTS,
   MESSAGE_MAX,
@@ -210,6 +212,13 @@ export default function ContactPage() {
               </span>
               {c.responseNote}
             </p>
+            {SEO_PREVIEW && (
+              <p className="mt-3 text-sm">
+                <Link href={href("/como-adquirir-obra")} data-cta="contact-acquire" className="underline underline-offset-4 hover:text-muted">
+                  {pick(seoCopy.contactAcquire)}
+                </Link>
+              </p>
+            )}
           </aside>
 
           {/* Right: lead form */}

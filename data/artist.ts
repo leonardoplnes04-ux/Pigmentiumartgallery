@@ -88,5 +88,10 @@ export const artist: Artist = {
     cubanArtResources: "https://www.cubanartresources.org/segundo-planes",
     askart: "https://www.askart.com/bio/Segundo_Planes/11185679/segundo-planes",
     mocaa: "https://www.mocaamericas.org/author/planes-segundo",
+    // Identifiers taken from the Wikidata item Q43135331 (checked 2026-11-26).
+    wikidata: "https://www.wikidata.org/wiki/Q43135331",
+    viaf: "https://viaf.org/viaf/58321245",
+    isni: "https://isni.org/isni/0000000059268168",
+    artnet: "https://www.artnet.com/artists/segundo-planes/",
   },
 };

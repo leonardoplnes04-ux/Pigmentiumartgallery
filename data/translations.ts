@@ -150,6 +150,7 @@ export interface UiStrings {
     };
     inquireCta: string;
     inquireNote: string; // shown under the CTA; explains why there is no public price
+    inquireWhatsapp: string; // secondary CTA: WhatsApp chat with the work pre-written
     priceLabel: string;
     priceOnRequest: string;
     inquireSubjectPrefix: string; // `<inquireSubjectPrefix> "<title>"`
@@ -356,6 +357,7 @@ export const translations: Record<Language, UiStrings> = {
       },
       inquireCta: "Solicitar información y precio",
       inquireNote: "Para recibir atención personalizada.",
+      inquireWhatsapp: "Consultar por WhatsApp",
       priceLabel: "Precio",
       priceOnRequest: "Bajo consulta",
       inquireSubjectPrefix: "Consulta sobre",
@@ -559,6 +561,7 @@ export const translations: Record<Language, UiStrings> = {
       },
       inquireCta: "Request information and price",
       inquireNote: "To receive personalised attention.",
+      inquireWhatsapp: "Enquire on WhatsApp",
       priceLabel: "Price",
       priceOnRequest: "On request",
       inquireSubjectPrefix: "Inquiry about",

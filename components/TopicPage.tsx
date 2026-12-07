@@ -8,6 +8,8 @@ import { topicPages, type TopicPageContent } from "@/data/topicPages";
 import { findRealArtwork } from "@/lib/artworks";
 import { isConfirmed } from "@/lib/artworkText";
 import { useLanguage } from "@/hooks/useLanguage";
+import { artist } from "@/data/artist";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 // Thematic page (/arte-cubano-generacion-80, /como-adquirir-obra). Same
 // typography as the biography (components/BiographyPage.tsx): a header block
@@ -20,6 +22,26 @@ export default function TopicPage({ topic }: { topic: keyof typeof topicPages })
     .map((id) => findRealArtwork(id))
     .filter((artwork) => artwork && !artwork.noDetailPage && !artwork.featuredOnly);
 
+  // WhatsApp buttons with a pre-written message (data/topicPages.ts). `place`
+  // tells GA whether the click came from the top or the end of the page.
+  const whatsappButtons = (place: "top" | "end") =>
+    page.whatsappCtas?.map((cta, i) => (
+      <a
+        key={cta.id}
+        href={whatsappUrl(artist.whatsapp, pick(cta.message))}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cta={`${cta.id}-${place}`}
+        className={
+          i === 0
+            ? "inline-block bg-ink px-7 py-3.5 text-center text-xs uppercase tracking-widest text-background transition hover:opacity-85"
+            : "inline-block border border-ink px-7 py-3.5 text-center text-xs uppercase tracking-widest text-ink transition hover:bg-ink hover:text-background"
+        }
+      >
+        {pick(cta.label)}
+      </a>
+    ));
+
   return (
     <>
       <Header />
@@ -29,6 +51,7 @@ export default function TopicPage({ topic }: { topic: keyof typeof topicPages })
         <p className="mt-4 max-w-3xl font-serif text-xl leading-relaxed sm:text-2xl">
           <LinkedText text={pick(page.lead)} />
         </p>
+        {page.whatsappCtas && <div className="mt-8 flex flex-wrap gap-3">{whatsappButtons("top")}</div>}
 
         <div className="mt-10 divide-y divide-line border-t border-line sm:mt-14">
           {page.sections.map((section, i) => (
@@ -101,11 +124,16 @@ export default function TopicPage({ topic }: { topic: keyof typeof topicPages })
           )}
         </div>
 
-        <div className="mt-10 border-t border-line pt-8">
+        <div className="mt-10 flex flex-wrap gap-3 border-t border-line pt-8">
+          {whatsappButtons("end")}
           <Link
             href={href("/contacto")}
             data-cta={`topic-${topic}-contact`}
-            className="inline-block bg-ink px-7 py-3.5 text-xs uppercase tracking-widest text-background transition hover:opacity-85"
+            className={
+              page.whatsappCtas
+                ? "inline-block border border-ink px-7 py-3.5 text-xs uppercase tracking-widest text-ink transition hover:bg-ink hover:text-background"
+                : "inline-block bg-ink px-7 py-3.5 text-xs uppercase tracking-widest text-background transition hover:opacity-85"
+            }
           >
             {t.nav.contacto}
           </Link>

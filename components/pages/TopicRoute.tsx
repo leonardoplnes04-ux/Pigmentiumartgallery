@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import PressPage from "@/components/PressPage";
 import TopicPage from "@/components/TopicPage";
+import AcquirePage from "@/components/AcquirePage";
 import { crumbs, seoText } from "@/data/seoText";
 import { pressPage, topicPages } from "@/data/topicPages";
 import { plainText } from "@/lib/linkedText";
@@ -59,7 +60,7 @@ export default function TopicRoute({
           dangerouslySetInnerHTML={{ __html: toJsonLd(data) }}
         />
       ))}
-      {topic === "press" ? <PressPage /> : <TopicPage topic={topic} />}
+      {topic === "press" ? <PressPage /> : topic === "acquire" ? <AcquirePage /> : <TopicPage topic={topic} />}
     </>
   );
 }

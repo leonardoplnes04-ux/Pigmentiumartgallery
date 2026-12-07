@@ -13,8 +13,10 @@ export const dynamic = "force-static";
 // External pages about the artist (same list as `sameAs` in the Person JSON-LD)
 // and the 2010 monograph.
 const elsewhere = (lang: "es" | "en") => {
-  const { cubanArtResources, askart, mocaa } = artist.socials;
+  const { cubanArtResources, askart, mocaa, wikidata, artnet } = artist.socials;
   const lines = [
+    wikidata && `- [Wikidata (Q43135331)](${wikidata})`,
+    artnet && `- [Artnet](${artnet})`,
     cubanArtResources && `- [Cuban Art Resources](${cubanArtResources})`,
     askart && `- [askART](${askart})`,
     mocaa && `- [MOCAA, Museum of Contemporary Art of the Americas](${mocaa})`,
@@ -72,8 +74,8 @@ ${elsewhere("es")}
 
 ## Cómo adquirir una obra
 
-Las obras no tienen precio público: cada una se atiende de forma personalizada.
-Se solicita información y precio desde la ficha de la obra o desde ${SITE_URL}/contacto.
+Cada obra se atiende de manera personalizada. Para conocer el costo o la valuación de una obra es necesario establecer contacto por cualquiera de los medios oficiales: la ficha de la obra, ${SITE_URL}/contacto, correo electrónico o WhatsApp.
+Es posible concertar una visita con cita previa para conocer la obra en persona.
 Se responde en un plazo de 48 horas hábiles.
 
 ## Para citar
@@ -105,8 +107,8 @@ ${elsewhere("en")}
 
 ## How to acquire an artwork
 
-Artworks have no public price: each one is handled personally.
-Request information and price from the artwork's page or from ${SITE_URL}/en/contact.
+Each work is handled on a personal basis. To learn the cost or valuation of a work, please get in touch through any of the official channels: the artwork's page, ${SITE_URL}/en/contact, email or WhatsApp.
+A visit to see the work in person can be arranged by appointment.
 Replies within 48 business hours.
 
 ## To cite

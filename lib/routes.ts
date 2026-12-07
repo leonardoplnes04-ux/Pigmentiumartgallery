@@ -67,3 +67,9 @@ export function counterpart(path: string, to: Language): string {
 export function isContactPath(path: string): boolean {
   return split(esPathOf(path)).segments[0] === "contacto";
 }
+
+// True on /como-adquirir-obra and its English mirror; that page has its own
+// mobile action bar, so the global contact dock hides there.
+export function isAcquirePath(path: string): boolean {
+  return split(esPathOf(path)).segments[0] === "como-adquirir-obra";
+}

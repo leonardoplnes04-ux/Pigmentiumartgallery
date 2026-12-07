@@ -31,6 +31,9 @@ export interface TopicPageContent {
   works?: { heading: LocalizedText; ids: string[] };
   // Visible questions and answers; mirrored 1:1 in the FAQPage JSON-LD.
   faq?: { heading: LocalizedText; items: TopicFaq[] };
+  // WhatsApp buttons with a pre-written message, shown under the lead and at
+  // the end of the page (2026-12-07). `id` becomes data-cta for GA.
+  whatsappCtas?: { id: string; label: LocalizedText; message: LocalizedText }[];
 }
 
 export const topicPages: Record<"cubanArt" | "acquire", TopicPageContent> = {
@@ -112,40 +115,77 @@ export const topicPages: Record<"cubanArt" | "acquire", TopicPageContent> = {
       es: "Cómo adquirir obra de Segundo Planes",
       en: "How to acquire artwork by Segundo Planes",
     },
+    // Formal register (owner, 2026-12-07): never say "no public price"; the
+    // wording is "to learn the cost or valuation, contact any official channel".
     lead: {
-      es: "Las obras de Segundo Planes, artista cubano de la generación de los 80, no tienen precio público: cada pieza se atiende de forma personalizada. Así funciona el proceso, para coleccionistas, galerías e instituciones.",
-      en: "The works of Segundo Planes, a Cuban artist of the 1980s generation, have no public price: each piece is handled personally. This is how the process works, for collectors, galleries and institutions.",
+      es: "La obra de Segundo Planes, artista cubano de la generación de los 80, se atiende de manera personalizada. Para conocer el costo o la valuación de una obra, así como su disponibilidad, es necesario establecer contacto por cualquiera de los medios oficiales: formulario de contacto, correo electrónico o WhatsApp. También es posible concertar una visita, con cita previa, para conocer la obra en persona.",
+      en: "The work of Segundo Planes, a Cuban artist of the 1980s generation, is handled on a personal basis. To learn the cost or valuation of a work, as well as its availability, please get in touch through any of the official channels: the contact form, email or WhatsApp. A visit to see the work in person can also be arranged by appointment.",
     },
+    // Decisions of the owner (2026-12-07): cost only on request through the
+    // official channels; visits by appointment are possible. Nothing here
+    // about certificates, shipping, returns, payment or invoicing until the
+    // artist confirms them (docs/seo/ESTRATEGIA-PREGUNTAS-2026-12-07.md).
+    whatsappCtas: [
+      {
+        id: "topic-acquire-whatsapp-prices",
+        label: { es: "Solicitar costo y disponibilidad", en: "Request cost and availability" },
+        message: {
+          es: "Buen día. Me gustaría recibir información sobre la obra disponible de Segundo Planes y su costo.",
+          en: "Good day. I would like to receive information about the available works by Segundo Planes and their cost.",
+        },
+      },
+      {
+        id: "topic-acquire-whatsapp-visit",
+        label: { es: "Agendar una visita", en: "Schedule a visit" },
+        message: {
+          es: "Buen día. Me gustaría agendar una visita para conocer en persona la obra de Segundo Planes.",
+          en: "Good day. I would like to schedule a visit to see the work of Segundo Planes in person.",
+        },
+      },
+    ],
     sections: [
       {
-        heading: { es: "Paso a paso", en: "Step by step" },
+        heading: { es: "Proceso de adquisición", en: "Acquisition process" },
         steps: [
           {
-            es: "Elige la obra en el [catálogo](/obra). Cada ficha muestra la técnica, las medidas y el año cuando están confirmados, además de su estado.",
-            en: "Choose the work in the [catalogue](/obra). Each page shows the technique, dimensions and year when confirmed, as well as its status.",
+            es: "Seleccione la obra de su interés en el [catálogo](/obra). Cada ficha indica la técnica, las medidas y el año cuando están confirmados, así como el estado de la obra.",
+            en: "Select the work of interest in the [catalogue](/obra). Each page states the technique, dimensions and year when confirmed, as well as the status of the work.",
           },
           {
-            es: "En la ficha, pulsa «Solicitar información y precio». Se abre el formulario de [contacto](/contacto) con la obra ya cargada, para que no tengas que describirla. También puedes escribir directamente desde la página de contacto.",
-            en: "On the artwork page, press “Request information and price.” The [contact](/contacto) form opens with the work already filled in, so you don't have to describe it. You can also write directly from the contact page.",
+            es: "Solicite el costo desde la ficha de la obra. La opción «Solicitar información y precio» abre el formulario de [contacto](/contacto) con la obra ya identificada; la opción «Consultar por WhatsApp» inicia la conversación con el título de la obra ya indicado. La relación completa de obra disponible también puede solicitarse por WhatsApp o por correo electrónico.",
+            en: "Request the cost from the artwork's page. The “Request information and price” option opens the [contact](/contacto) form with the work already identified; the “Enquire on WhatsApp” option starts the conversation with the title of the work already stated. The full list of available works can also be requested on WhatsApp or by email.",
           },
           {
-            es: "Recibirás respuesta en un plazo de 48 horas hábiles, con el precio y la disponibilidad de la obra.",
-            en: "You will receive a reply within 48 business hours, with the price and availability of the work.",
+            es: "La respuesta, con el costo y la disponibilidad de la obra, se envía en un plazo de 48 horas hábiles.",
+            en: "A reply with the cost and availability of the work is sent within 48 business hours.",
+          },
+          {
+            es: "Si desea apreciar la obra antes de tomar una decisión, puede concertar una visita con cita previa.",
+            en: "Should you wish to see the work before making a decision, a visit can be arranged by appointment.",
           },
         ],
         paragraphs: [
           {
-            es: "Si la ficha tiene medidas confirmadas, el enlace «Ver en tu pared» te permite subir una foto de tu espacio para ver cómo se vería la obra ahí, antes de escribir.",
-            en: "If the page has confirmed dimensions, the “View on your wall” link lets you upload a photo of your space to see how the work would look there, before writing.",
+            es: "En las fichas con medidas confirmadas, la herramienta «Ver en tu pared» permite cargar una fotografía del espacio y visualizar en él la obra antes de establecer contacto.",
+            en: "On pages with confirmed dimensions, the “View on your wall” tool allows you to upload a photograph of the space and preview the work in it before getting in touch.",
           },
         ],
       },
       {
-        heading: { es: "Qué muestra cada ficha", en: "What each artwork page shows" },
+        heading: { es: "Conocer la obra en persona", en: "Viewing the work in person" },
         paragraphs: [
           {
-            es: "Cada ficha reúne título, año, técnica y medidas cuando están confirmados; si un dato falta, se indica «por confirmar» en lugar de suponerlo. También indica el estado de la obra y que el precio se da a solicitud. Puedes ampliar la imagen a pantalla completa para ver la pintura con detalle.",
-            en: "Each page brings together title, year, technique and dimensions when confirmed; if a detail is missing, it says “to be confirmed” instead of guessing. It also shows the status of the work and that the price is given on request. You can enlarge the image to full screen to look at the painting in detail.",
+            es: "La obra puede apreciarse en persona con cita previa. Para concertar la visita, indique por WhatsApp o mediante el formulario de [contacto](/contacto) las obras de su interés; se le confirmarán el lugar, la fecha y el horario.",
+            en: "The work can be viewed in person by appointment. To arrange a visit, indicate the works of interest on WhatsApp or through the [contact](/contacto) form; the place, date and time will then be confirmed.",
+          },
+        ],
+      },
+      {
+        heading: { es: "Información de cada ficha", en: "Information on each artwork page" },
+        paragraphs: [
+          {
+            es: "Cada ficha reúne título, año, técnica y medidas cuando están confirmados; cuando falta un dato, se indica «por confirmar». También señala el estado de la obra e incluye la opción de solicitar su costo. La imagen puede ampliarse a pantalla completa para apreciar la pintura en detalle.",
+            en: "Each page brings together title, year, technique and dimensions when confirmed; when a detail is missing, it reads “to be confirmed”. It also states the status of the work and includes the option to request its cost. The image can be enlarged to full screen to view the painting in detail.",
           },
         ],
       },
@@ -153,26 +193,26 @@ export const topicPages: Record<"cubanArt" | "acquire", TopicPageContent> = {
         heading: { es: "Sobre el artista", en: "About the artist" },
         paragraphs: [
           {
-            es: "Segundo Planes nació en Pinar del Río, Cuba, en 1965, se formó en la Escuela Nacional de Arte y el Instituto Superior de Arte de La Habana y es precursor del performance en Cuba. Lleva 43 años de producción entre Cuba, México, Europa y Estados Unidos. Más contexto en [la generación de los 80](/arte-cubano-generacion-80) y en su [biografía](/sobre-mi).",
-            en: "Segundo Planes was born in Pinar del Río, Cuba, in 1965, trained at the Escuela Nacional de Arte and the Instituto Superior de Arte in Havana, and is a pioneer of performance art in Cuba. He has 43 years of work between Cuba, Mexico, Europe and the United States. More context in [the 1980s generation](/arte-cubano-generacion-80) and in his [biography](/sobre-mi).",
+            es: "Segundo Planes nació en Pinar del Río, Cuba, en 1965, se formó en la Escuela Nacional de Arte y el Instituto Superior de Arte de La Habana y es precursor del performance en Cuba. Cuenta con 43 años de producción entre Cuba, México, Europa y Estados Unidos. Para mayor contexto, consulte [la generación de los 80](/arte-cubano-generacion-80) y su [biografía](/sobre-mi).",
+            en: "Segundo Planes was born in Pinar del Río, Cuba, in 1965, trained at the Escuela Nacional de Arte and the Instituto Superior de Arte in Havana, and is a pioneer of performance art in Cuba. He has 43 years of work between Cuba, Mexico, Europe and the United States. For further context, see [the 1980s generation](/arte-cubano-generacion-80) and his [biography](/sobre-mi).",
           },
         ],
       },
       {
-        heading: { es: "Quién puede adquirir", en: "Who can acquire" },
+        heading: { es: "Quiénes pueden adquirir obra", en: "Who can acquire work" },
         paragraphs: [
           {
-            es: "Coleccionistas particulares, galerías e instituciones. La obra de Segundo Planes forma parte de colecciones como las del Museo Nacional de Bellas Artes de La Habana, el museo MARCO de Monterrey, la Fundación Cisneros Fontanals para las Artes (CIFO) de Miami, el Museo de Arte Moderno de Cuenca y la colección CEMEX, y de colecciones privadas en Puerto Rico, Panamá, Italia, México, Estados Unidos y España, entre otros países.",
+            es: "Coleccionistas particulares, galerías e instituciones. La obra de Segundo Planes forma parte de colecciones como las del Museo Nacional de Bellas Artes de La Habana, el museo MARCO de Monterrey, la Fundación Cisneros Fontanals para las Artes (CIFO) de Miami, el Museo de Arte Moderno de Cuenca y la colección CEMEX, así como de colecciones privadas en Puerto Rico, Panamá, Italia, México, Estados Unidos y España, entre otros países.",
             en: "Private collectors, galleries and institutions. The work of Segundo Planes is part of collections such as those of the Museo Nacional de Bellas Artes in Havana, the MARCO museum in Monterrey, the Cisneros Fontanals Art Foundation (CIFO) in Miami, the Museo de Arte Moderno de Cuenca and the CEMEX collection, as well as private collections in Puerto Rico, Panama, Italy, Mexico, the United States and Spain, among other countries.",
           },
         ],
       },
       {
-        heading: { es: "Para galerías e instituciones", en: "For galleries and institutions" },
+        heading: { es: "Galerías e instituciones", en: "Galleries and institutions" },
         paragraphs: [
           {
-            es: "Además de la adquisición de obra, el formulario de contacto permite proponer una exposición o colaboración, plantear un encargo o hacer una solicitud de prensa. Basta con elegir el motivo del mensaje. Algunas de sus exposiciones anteriores están documentadas en [Exposiciones](/exposiciones), y el material de referencia sobre el artista, en [Prensa](/prensa).",
-            en: "Besides acquiring work, the contact form lets you propose an exhibition or collaboration, discuss a commission or make a press request. Just choose the reason for your message. Some of his past exhibitions are documented under [Exhibitions](/exposiciones), and reference material on the artist under [Press](/prensa).",
+            es: "Además de la adquisición de obra, el formulario de contacto permite proponer una exposición o colaboración, plantear un encargo o realizar una solicitud de prensa, seleccionando el motivo correspondiente. Algunas de sus exposiciones anteriores se documentan en [Exposiciones](/exposiciones), y el material de referencia sobre el artista, en [Prensa](/prensa).",
+            en: "Besides the acquisition of work, the contact form allows you to propose an exhibition or collaboration, discuss a commission or submit a press request by selecting the corresponding reason. Some of his past exhibitions are documented under [Exhibitions](/exposiciones), and reference material on the artist under [Press](/prensa).",
           },
         ],
       },
@@ -185,17 +225,40 @@ export const topicPages: Record<"cubanArt" | "acquire", TopicPageContent> = {
       heading: { es: "Preguntas frecuentes", en: "Frequently asked questions" },
       items: [
         {
-          q: { es: "¿Las obras tienen precio público?", en: "Do the works have a public price?" },
+          q: {
+            es: "¿Cuánto cuesta una obra de Segundo Planes?",
+            en: "How much does a work by Segundo Planes cost?",
+          },
           a: {
-            es: "No. Cada pieza se atiende de forma personalizada: el precio y la disponibilidad se envían al responder tu consulta.",
-            en: "No. Each piece is handled personally: price and availability are sent when we reply to your inquiry.",
+            es: "Cada obra tiene un costo propio. Para conocer el costo o la valuación de una pieza es necesario establecer contacto por cualquiera de los medios oficiales: formulario de contacto, correo electrónico o WhatsApp. La respuesta incluye también la disponibilidad de la obra.",
+            en: "Each work has its own cost. To learn the cost or valuation of a piece, please get in touch through any of the official channels: the contact form, email or WhatsApp. The reply also includes the availability of the work.",
           },
         },
         {
-          q: { es: "¿Cuánto tardan en responder?", en: "How long does a reply take?" },
+          q: {
+            es: "¿Cómo puedo solicitar la relación de obra disponible?",
+            en: "How can I request the list of available works?",
+          },
           a: {
-            es: "Respondemos en un plazo de 48 horas hábiles.",
-            en: "We reply within 48 business hours.",
+            es: "Puede solicitarse por WhatsApp, por correo electrónico o mediante la página de contacto. La relación se envía por el mismo medio.",
+            en: "It can be requested on WhatsApp, by email or through the contact page, and is sent through the same channel.",
+          },
+        },
+        {
+          q: {
+            es: "¿Es posible ver la obra en persona antes de adquirirla?",
+            en: "Is it possible to see the work in person before acquiring it?",
+          },
+          a: {
+            es: "Sí, con cita previa. Una vez indicadas las obras de su interés, se confirman el lugar, la fecha y el horario de la visita.",
+            en: "Yes, by appointment. Once the works of interest have been indicated, the place, date and time of the visit are confirmed.",
+          },
+        },
+        {
+          q: { es: "¿Cuál es el tiempo de respuesta?", en: "What is the response time?" },
+          a: {
+            es: "Las consultas se responden en un plazo de 48 horas hábiles.",
+            en: "Enquiries are answered within 48 business hours.",
           },
         },
         {
@@ -204,15 +267,15 @@ export const topicPages: Record<"cubanArt" | "acquire", TopicPageContent> = {
             en: "Can a gallery or institution propose an exhibition?",
           },
           a: {
-            es: "Sí. En la página de contacto elige el motivo «Exposición o colaboración» y cuéntanos tu propuesta.",
-            en: "Yes. On the contact page choose “Exhibition or collaboration” and tell us about your proposal.",
+            es: "Sí. En la página de contacto, seleccione el motivo «Exposición o colaboración» y describa su propuesta.",
+            en: "Yes. On the contact page, select “Exhibition or collaboration” and describe your proposal.",
           },
         },
         {
-          q: { es: "¿Se pueden hacer encargos?", en: "Are commissions possible?" },
+          q: { es: "¿Es posible proponer un encargo?", en: "Is it possible to propose a commission?" },
           a: {
-            es: "Puedes plantear un encargo desde la página de contacto eligiendo el motivo «Encargo».",
-            en: "You can discuss a commission from the contact page by choosing “Commission.”",
+            es: "Un encargo puede plantearse desde la página de contacto, seleccionando el motivo «Encargo».",
+            en: "A commission can be proposed from the contact page by selecting “Commission”.",
           },
         },
       ],
@@ -259,3 +322,102 @@ export const performanceIntro: LocalizedText[] = [
     en: "Below are the actions documented on this site, with photographs where they exist. Their context, within the 1980s generation, is in [Cuban art of the 1980s](/arte-cubano-generacion-80).",
   },
 ];
+
+// Interface copy of the A2 acquisition page (components/AcquirePage.tsx,
+// components/AcquireForm.tsx). Formal register, approved with the design on
+// 2026-12-07 (docs/superpowers/specs/2026-12-07-como-adquirir-a2-design.md).
+export const acquireUi = {
+  heroWork: "obra-13",
+  heroNote: { es: "Respuesta en un plazo de 48 horas hábiles.", en: "Reply within 48 business hours." },
+  proofLabel: { es: "Obra en colecciones de", en: "Work in the collections of" },
+  proof: [
+    { es: "Museo Nacional de Bellas Artes, La Habana", en: "Museo Nacional de Bellas Artes, Havana" },
+    { es: "MARCO, Monterrey", en: "MARCO, Monterrey" },
+    { es: "CIFO, Miami", en: "CIFO, Miami" },
+    { es: "Colección CEMEX", en: "CEMEX Collection" },
+  ],
+  replyTitle: { es: "Tarjeta de respuesta", en: "Reply card" },
+  replyIntro: {
+    es: "Indique sus datos y el motivo de su solicitud. La respuesta, con el costo y la disponibilidad de la obra, se envía en un plazo de 48 horas hábiles.",
+    en: "Please provide your details and the reason for your request. A reply with the cost and availability of the work is sent within 48 business hours.",
+  },
+  channelWhatsapp: { es: "WhatsApp", en: "WhatsApp" },
+  channelWhatsappSub: { es: "Solicitar costo y disponibilidad", en: "Request cost and availability" },
+  channelEmail: { es: "Correo electrónico", en: "Email" },
+  channelEmailSub: { es: "Escribir directamente", en: "Write directly" },
+  form: {
+    title: { es: "Solicitud de información", en: "Information request" },
+    hint: { es: "Todos los campos son necesarios, salvo los marcados como opcionales.", en: "All fields are required except those marked optional." },
+    name: { es: "Nombre", en: "Name" },
+    namePh: { es: "Nombre y apellido", en: "First and last name" },
+    email: { es: "Correo electrónico", en: "Email" },
+    emailPh: { es: "nombre@correo.com", en: "name@email.com" },
+    phone: { es: "Teléfono / WhatsApp", en: "Phone / WhatsApp" },
+    phonePh: { es: "+52 81 0000 0000", en: "+1 305 000 0000" },
+    artwork: { es: "Obra de interés", en: "Work of interest" },
+    artworkPh: { es: "Título o referencia", en: "Title or reference" },
+    optional: { es: "opcional", en: "optional" },
+    motive: { es: "Motivo", en: "Reason" },
+    motives: {
+      cost: { es: "Costo y disponibilidad", en: "Cost and availability" },
+      visit: { es: "Agendar una visita", en: "Schedule a visit" },
+      exhibition: { es: "Exposición o colaboración", en: "Exhibition or collaboration" },
+      commission: { es: "Encargo", en: "Commission" },
+    },
+    message: { es: "Mensaje", en: "Message" },
+    messagePh: { es: "Obras que le interesan o espacio que desea completar.", en: "Works of interest or the space you wish to complete." },
+    privacy: {
+      es: "Sus datos se usan únicamente para responder a su solicitud y no se comparten con terceros.",
+      en: "Your details are used only to reply to your request and are not shared with third parties.",
+    },
+    submit: { es: "Enviar solicitud", en: "Send request" },
+    sending: { es: "Enviando…", en: "Sending…" },
+    errName: { es: "Indique su nombre.", en: "Please enter your name." },
+    errEmail: { es: "Indique un correo electrónico válido.", en: "Please enter a valid email." },
+    successTitle: { es: "Solicitud recibida", en: "Request received" },
+    successBody: {
+      es: "Gracias. La respuesta se enviará al correo indicado en un plazo de 48 horas hábiles.",
+      en: "Thank you. A reply will be sent to the email provided within 48 business hours.",
+    },
+    another: { es: "Enviar otra solicitud", en: "Send another request" },
+    sendError: {
+      es: "No fue posible enviar la solicitud. Puede intentarlo de nuevo o enviarla desde su correo:",
+      en: "The request could not be sent. You may try again or send it from your email:",
+    },
+    openMail: { es: "Abrir correo", en: "Open email" },
+  },
+  toc: { es: "En esta página", en: "On this page" },
+  tocItems: {
+    process: { es: "Proceso de adquisición", en: "Acquisition process" },
+    visit: { es: "Conocer la obra en persona", en: "Viewing the work in person" },
+    who: { es: "Quiénes pueden adquirir obra", en: "Who can acquire work" },
+    artist: { es: "Sobre el artista", en: "About the artist" },
+    works: { es: "Obras del catálogo", en: "Works from the catalogue" },
+    faq: { es: "Preguntas frecuentes", en: "Frequently asked questions" },
+  },
+  collections: [
+    { name: { es: "Museo Nacional de Bellas Artes", en: "Museo Nacional de Bellas Artes" }, place: { es: "La Habana", en: "Havana" }, lead: true },
+    { name: { es: "Museo MARCO", en: "MARCO museum" }, place: { es: "Monterrey", en: "Monterrey" }, lead: true },
+    { name: { es: "Fundación Cisneros Fontanals para las Artes (CIFO)", en: "Cisneros Fontanals Art Foundation (CIFO)" }, place: { es: "Miami", en: "Miami" } },
+    { name: { es: "Colección CEMEX", en: "CEMEX Collection" }, place: { es: "Monterrey", en: "Monterrey" } },
+    { name: { es: "Museo de Arte Moderno de Cuenca", en: "Museo de Arte Moderno de Cuenca" }, place: { es: "Ecuador", en: "Ecuador" } },
+    { name: { es: "Museo Extremeño e Iberoamericano de Arte Contemporáneo (MEIAC)", en: "Museo Extremeño e Iberoamericano de Arte Contemporáneo (MEIAC)" }, place: { es: "Badajoz, España", en: "Badajoz, Spain" } },
+    { name: { es: "Museo de Arte del Condado de Nassau", en: "Nassau County Museum of Art" }, place: { es: "Nueva York", en: "New York" } },
+  ],
+  timeline: [
+    { year: 1965, label: { es: "Nace en Pinar del Río", en: "Born in Pinar del Río" } },
+    { year: 1979, label: { es: "Estudios en La Habana", en: "Studies in Havana" } },
+    { year: 1983, label: { es: "Primera individual", en: "First solo show" } },
+    { year: 1989, label: { es: "Instituto Superior de Arte", en: "Instituto Superior de Arte" } },
+  ],
+  catalogCta: { es: "Ver el catálogo completo", en: "View the full catalogue" },
+  closeTitle: { es: "Para conocer el costo o la valuación de una obra", en: "To learn the cost or valuation of a work" },
+  closeBody: {
+    es: "Establezca contacto por cualquiera de los medios oficiales. La respuesta se envía en un plazo de 48 horas hábiles.",
+    en: "Get in touch through any of the official channels. A reply is sent within 48 business hours.",
+  },
+  closeForm: { es: "Llenar la tarjeta de respuesta", en: "Fill in the reply card" },
+  closeWhatsapp: { es: "Escribir por WhatsApp", en: "Write on WhatsApp" },
+  mobileCost: { es: "Solicitar costo", en: "Request cost" },
+  mobileVisit: { es: "Agendar visita", en: "Schedule visit" },
+};

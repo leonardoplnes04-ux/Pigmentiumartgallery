@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "createdAt": "2026-12-07T21:24:25.126Z",
+        "reason": "Site's own serif (lib/fonts.ts); user asked to keep the site's visual identity, 2026-12-07"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-07T21:24:25.386Z",
+        "reason": "Site's own sans (lib/fonts.ts); user asked to keep the site's visual identity, 2026-12-07"
+      }
+    ]
+  }
+}
